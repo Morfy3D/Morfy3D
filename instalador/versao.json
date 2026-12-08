@@ -1,7 +1,7 @@
 {
-  "versao": "2.1.0",
+  "versao": "2.1.1",
   "url": "https://raw.githubusercontent.com/Morfy3D/Deckra/main/instalador/DECKRA-Setup.exe",
-  "sha256": "bb62ca49f3b6b4894153d76844d8b69232eb4d9d43102bb809cbee6dcc9027a7",
-  "tamanho": 32731274,
-  "notas": "DECKRA 2.1.0: novo tema DECKRA, de vidro, que passa a ser o principal (para voltar ao Dark ou ao Light, use o botão ao lado do sino). Início do seu jeito: mova, tire, coloque e mude o tamanho dos cartões puxando a borda, com equalizador completo, canais extras e a capa da música no cartão Mídia. VU meter novo nos Aplicativos, no Microfone e na Mídia. Janela sem a faixa do topo, listas transparentes e botões mais lisos. O atalho de teclado agora esconde o DECKRA perto do relógio."
+  "sha256": "de576258b9776a3d370c7c2d85d095c78bb0b7401aa0564dfcea1098448060a1",
+  "tamanho": 32735489,
+  "notas": "DECKRA 2.1.1: o app não congela mais quando o controle emperra no USB, parou o acúmulo de memória ao trocar de tema ou redimensionar, maximizar e restaurar ficaram bem mais rápidos e, escondido perto do relógio, ele usa muito menos memória."
 }
