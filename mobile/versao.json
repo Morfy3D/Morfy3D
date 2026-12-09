@@ -1,8 +1,8 @@
 {
-  "versao": "1.1.0",
-  "versionCode": 36,
+  "versao": "1.2.0",
+  "versionCode": 37,
   "url": "https://raw.githubusercontent.com/VelaSmart/Morfy3D/Deckra/mobile/DECKRA-Mobile.apk",
-  "sha256": "5f1e468078cd3c8f0dec4b7abd44e30104db9ce3a01f5c033ccb1741db3369e1",
-  "tamanho": 3622645,
-  "notas": "Interface nova no modo deitado: faders ou knobs, todos os canais do DECKRA do PC, escolha do aplicativo de cada canal, cartão de mídia com capa e VU, botões Print, Mic e Fone e engrenagem com configurações. Capa, Print e Fone precisam de um DECKRA do PC mais novo."
+  "sha256": "5913d6a7ad51e80a3ecfd06bffa6e99d7c4a38faee9ba1cde369b0c3efbf7340",
+  "tamanho": 3632477,
+  "notas": "Visual de deck físico (faders e knobs com LEDs, visor OLED, botões Print, Mic e Fone), botões SAIR e ENTRAR NO MODO DECKRA, ícone do app na mídia quando não há capa. A capa da música precisa de um DECKRA do PC mais novo."
 }
