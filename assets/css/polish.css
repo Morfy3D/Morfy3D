@@ -293,3 +293,6 @@ p{text-wrap:pretty}
 .header-social .header-social-link{width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;box-sizing:border-box!important;padding:0!important}
 .header-social .header-social-link svg,.header-social .header-social-link img{width:20px!important;height:20px!important;min-width:20px!important;max-width:20px!important}
 .header-social .header-social-link,.header-social .header-social-link::after{border-radius:11px!important}
+
+/* Sem o anel que expande ao passar o mouse nos ícones do cabeçalho */
+.header-social .header-social-link::after,.header-social .header-social-link:hover::after,.header-social .header-social-link:focus-visible::after{display:none!important;animation:none!important;content:none!important}
