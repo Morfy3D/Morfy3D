@@ -13,7 +13,7 @@
   <script src="./assets/js/app.js?v=20261116-catalog-expand" defer></script>
   <script src="./assets/js/prevent-image-drag.js?v=contextmenu-1" defer></script>
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
-  <script type="module">if (!window.matchMedia("(max-width: 560px)").matches) import("./assets/js/morfy-3d-viewer.js?v=20261219-peca-camadas");</script>
+  <script type="module">if (!window.matchMedia("(max-width: 560px)").matches) import("./assets/js/morfy-3d-viewer.js?v=20261219-peca-camadas-4");</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Pular para o conteúdo</a>
@@ -47,15 +47,9 @@
       <div class="hero-slicer-background hero-3d-backdrop" aria-hidden="true"></div>
       <div class="hero-3d-stage" id="morfy-3d-viewer" aria-label="Visualizador 3D interativo de uma peça impressa pela MORFY">
         <img class="morfy-mobile-static" src="./assets/images/morfy-peca-estatica.png" alt="Peça impressa em 3D pela MORFY" width="720" height="900" fetchpriority="high"><canvas id="morfy-3d-canvas" aria-label="Peça impressa em 3D sendo construída camada por camada. Arraste para girar, use a roda do mouse para aproximar e afastar."></canvas>
-        <div class="viewer-toolbar" role="group" aria-label="Controles do visualizador 3D">
-          <button type="button" data-viewer-action="rotate" aria-pressed="true" title="Alternar rotação automática">↻</button>
-          <button type="button" data-viewer-action="zoom-in" title="Aproximar">+</button>
-          <button type="button" data-viewer-action="zoom-out" title="Afastar">−</button>
-          <button type="button" data-viewer-action="reset" title="Restaurar visualização">⌂</button>
-        </div>
         <div class="viewer-coordinate"><span data-layer-counter>IMPRESSÃO 3D · MORFY</span><span>INTERAÇÃO ATIVA</span></div>
         <div class="viewer-credit">Modelo: Knight Cat, por makei3d (MakerWorld)</div>
-        <div class="viewer-hint">ARRASTE PARA GIRAR <span>·</span> SCROLL PARA ZOOM <span>·</span> BOTÃO DIREITO PARA MOVER</div>
+        <div class="viewer-hint">ARRASTE PARA GIRAR 360° <span>·</span> SCROLL PARA ZOOM <span>·</span> BOTÃO DIREITO PARA MOVER</div>
       </div>
       <div class="container hero-slicer-inner">
         <div class="hero-copy">
