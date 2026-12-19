@@ -934,3 +934,20 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 /* Rede de neurônios do fundo: bem discreta, some do lado do texto */
 .viewer-neural{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 0%,transparent 28%,#000 55%);mask-image:linear-gradient(90deg,transparent 0%,transparent 28%,#000 55%)}
 @media(max-width:560px){.viewer-neural{display:none}}
+
+/* Menu estável entre páginas: mesma fonte, botão de largura fixa e rolagem sem "pulo" */
+html{scrollbar-gutter:stable}
+.site-header,.site-header .main-nav,.site-header .nav-link,.site-header .button{font-family:Montserrat,Arial,sans-serif}
+.site-header .main-nav .button-small{width:196px;justify-content:space-between;white-space:nowrap}
+.site-header .main-nav{gap:32px}
+@media(max-width:1000px){.site-header .main-nav .button-small{width:auto}}
+
+/* Transição suave entre páginas (navegadores com View Transitions; os demais navegam normal) */
+@view-transition{navigation:auto}
+.site-header{view-transition-name:site-header}
+::view-transition-group(site-header){animation-duration:0s}
+::view-transition-old(root){animation:vt-out .18s ease both}
+::view-transition-new(root){animation:vt-in .28s ease both}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
