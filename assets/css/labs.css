@@ -47,3 +47,18 @@
 .lab-open::after{content:'';position:absolute;inset:0;z-index:1}
 .lab-links{position:relative;z-index:2}
 .lab-links a{position:relative}
+
+/* Topo centralizado e mais baixo, para os projetos aparecerem logo */
+.labs-hero{text-align:center;padding-block:52px 34px;display:flex;flex-direction:column;align-items:center}
+.labs-hero .eyebrow{justify-content:center;margin-bottom:16px}
+.labs-hero h1{font-size:clamp(36px,4.2vw,58px);margin-bottom:16px}
+.labs-hero h1 br{display:none}
+.labs-lead{max-width:640px;margin:0 auto 24px;font-size:13px;line-height:1.8}
+.labs-stats{justify-content:center;gap:0;margin-bottom:26px;border:1px solid var(--line);border-radius:14px;background:#10161dcc;backdrop-filter:blur(6px);overflow:hidden}
+.labs-stats div{padding:14px 34px;border-left:0;border-right:1px solid var(--line);align-items:center}
+.labs-stats div:last-child{border-right:0}
+.labs-hero .hero-actions{justify-content:center}
+.labs-net{-webkit-mask-image:radial-gradient(ellipse at 50% 45%,#000 0,transparent 72%);mask-image:radial-gradient(ellipse at 50% 45%,#000 0,transparent 72%)}
+#projetos.section{padding-block:34px 90px}
+#projetos .section-heading{margin-bottom:24px}
+@media(max-width:700px){.labs-stats div{padding:12px 18px}.labs-stats{width:100%}}

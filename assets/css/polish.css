@@ -100,3 +100,26 @@ p{text-wrap:pretty}
 .site-footer{position:relative;background:linear-gradient(180deg,#0b0f14,#080b10)}
 .site-footer::before{content:'';position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,#3b82f6 30%,#8c78ff 70%,transparent);opacity:.5}
 .footer-top p{color:#c5d2e6}
+
+/* ===== Rodada 2 nas outras páginas ===== */
+/* DECKRA */
+.deckra-page h1 .text-accent,.deckra-page h1 .purple-text{background:linear-gradient(100deg,#8c78ff 20%,#d3c8ff 48%,#8c78ff 75%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:forma-shine 6s linear infinite}
+.deckra-hero-art{border-radius:20px;box-shadow:0 30px 90px #5a2fd333,0 0 0 1px #8c78ff22}
+.deckra-category-tab{transition:color .2s,background .2s,border-color .2s}
+.concept-grid article{transition:background .25s}
+.concept-grid article:hover{background:linear-gradient(180deg,#8c78ff10,transparent)}
+.concept-icon{transition:transform .3s}
+.concept-grid article:hover .concept-icon{transform:translateY(-4px) scale(1.05)}
+.purchase-panel{border-radius:18px;box-shadow:0 24px 70px #2a1a5a33}
+.deckra-page .marketplace-button{border-radius:10px;transition:background .2s,border-color .2s,transform .2s}
+.deckra-page .marketplace-button:hover{transform:translateY(-3px)}
+.deckra-detail-scene{border-radius:16px;box-shadow:0 24px 60px #0007}
+/* LABS */
+.lab-card{border-radius:16px}
+.lab-card::before{height:3px}
+.lab-card:hover{transform:translateY(-8px)}
+.lab-cover::after{content:'';position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(180deg,transparent,#0f141b99);pointer-events:none}
+.lab-links a{border-radius:9px;min-height:44px}
+.lab-links a.is-main:hover{background:color-mix(in srgb,var(--c) 45%,#0f141b);transform:translateY(-2px)}
+.lab-links a{transition:background .2s,border-color .2s,transform .2s}
+.labs-hero h1 .text-accent{background:linear-gradient(100deg,#3b82f6 20%,#7dd3fc 45%,#8c78ff 60%,#3b82f6 80%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:forma-shine 6s linear infinite}
