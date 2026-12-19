@@ -296,3 +296,6 @@ p{text-wrap:pretty}
 
 /* Sem o anel que expande ao passar o mouse nos ícones do cabeçalho */
 .header-social .header-social-link::after,.header-social .header-social-link:hover::after,.header-social .header-social-link:focus-visible::after{display:none!important;animation:none!important;content:none!important}
+
+/* Botão "Explorar produtos" sem pulsar: sombra fixa */
+.hero-actions .button-primary{animation:none!important}
