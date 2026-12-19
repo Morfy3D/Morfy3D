@@ -24,6 +24,12 @@ controls.enablePan = false;
 controls.minDistance = 1.1;
 controls.maxDistance = 8;
 controls.autoRotate = false;
+// No celular a peça só se anima: o toque rola a página em vez de girar o objeto.
+if (window.matchMedia("(max-width: 560px)").matches) {
+  controls.enableRotate = false;
+  controls.enableZoom = false;
+  canvas.style.touchAction = "pan-y";
+}
 let autoSweepEnabled = !reducedMotion;
 let sweepDirection = -1;
 let isInteracting = false;
@@ -83,42 +89,89 @@ function frameModel(object) {
   modelReadyAt = animationClock.elapsedTime;
 }
 
+// Peça exibida: "Knight Cat" (makei3d, MakerWorld), reduzida para exibição.
+// O visualizador "imprime" a peça camada por camada: um corte sobe pela malha,
+// mostrando as linhas de camada e um brilho no ponto de deposição.
+const layerUniforms = { uCut: { value: -10 }, uMinY: { value: 0 }, uMaxY: { value: 1 }, uLayers: { value: 60 } };
+const layerCounter = stage.querySelector("[data-layer-counter]");
+let printState = { total: 0, minY: 0, maxY: 1 };
+
+function makePrintMaterial() {
+  const material = new THREE.MeshStandardMaterial({ color: 0x2f7bff, roughness: 0.4, metalness: 0.12, side: THREE.DoubleSide });
+  material.onBeforeCompile = (shader) => {
+    Object.assign(shader.uniforms, layerUniforms);
+    shader.vertexShader = shader.vertexShader
+      .replace("#include <common>", "#include <common>\nvarying float vLayerY;")
+      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvLayerY = position.y;");
+    shader.fragmentShader = shader.fragmentShader
+      .replace("#include <common>", "#include <common>\nvarying float vLayerY;\nuniform float uCut;\nuniform float uMinY;\nuniform float uMaxY;\nuniform float uLayers;")
+      .replace("void main() {", "void main() {\n  if (vLayerY > uCut) discard;")
+      .replace("#include <color_fragment>", `#include <color_fragment>
+        float hgt = clamp((vLayerY - uMinY) / max(uMaxY - uMinY, 0.0001), 0.0, 1.0);
+        diffuseColor.rgb = mix(vec3(0.05, 0.22, 0.85), vec3(0.45, 0.85, 1.0), hgt);
+        float lineBand = fract(vLayerY * uLayers);
+        diffuseColor.rgb *= 0.86 + 0.14 * smoothstep(0.0, 0.55, lineBand);
+        if (!gl_FrontFacing) diffuseColor.rgb = vec3(0.02, 0.06, 0.16);`)
+      .replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>
+        float behind = uCut - vLayerY;
+        totalEmissiveRadiance += vec3(0.25, 0.8, 1.0) * smoothstep(0.045, 0.0, behind) * 2.6;`);
+  };
+  return material;
+}
+
 async function loadOriginalModel() {
   try {
-    const response = await fetch("./assets/models/morfy-logo.glb.gz");
-    if (!response.ok) throw new Error(`HTTP ${response.status} ao buscar o modelo compactado`);
-    if (!("DecompressionStream" in window)) throw new Error("Este navegador não oferece descompactação gzip nativa.");
-    const compressed = await response.arrayBuffer();
-    const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream("gzip"));
-    const glbBuffer = await new Response(stream).arrayBuffer();
-    new GLTFLoader().parse(glbBuffer, "./assets/models/", (gltf) => {
+    new GLTFLoader().load("./assets/models/morfy-peca.glb", (gltf) => {
       const model = gltf.scene;
+      const material = makePrintMaterial();
       model.traverse((node) => {
         if (!node.isMesh) return;
-        node.castShadow = true;
-        node.receiveShadow = true;
-        const materials = Array.isArray(node.material) ? node.material : [node.material];
-        for (const material of materials) {
-          if ("roughness" in material) material.roughness = Math.min(material.roughness, 0.42);
-          material.needsUpdate = true;
-        }
+        node.material = material;
+        node.geometry.computeBoundingBox();
+        printState.minY = node.geometry.boundingBox.min.y;
+        printState.maxY = node.geometry.boundingBox.max.y;
+        printState.total = Math.round(node.geometry.boundingBox.getSize(new THREE.Vector3()).y * 100);
       });
+      layerUniforms.uMinY.value = printState.minY;
+      layerUniforms.uMaxY.value = printState.maxY;
+      layerUniforms.uCut.value = reducedMotion ? printState.maxY + 1 : printState.minY;
       modelRoot.add(model);
       frameModel(modelRoot);
       status.remove();
       stage.classList.add("is-ready");
-    }, (error) => {
-      console.error("Falha ao interpretar o GLB original da MORFY:", error);
-      status.textContent = "Não foi possível interpretar o modelo 3D original.";
+      printStartedAt = animationClock.elapsedTime;
+    }, undefined, (error) => {
+      console.error("Falha ao carregar a peça 3D:", error);
+      status.textContent = "Não foi possível carregar o modelo 3D.";
       stage.classList.add("is-error");
     });
   } catch (error) {
-    console.error("Não foi possível carregar o modelo 3D original da MORFY:", error);
-    status.textContent = "Não foi possível carregar o modelo 3D compactado. Confira se morfy-logo.glb.gz está em assets/models.";
+    console.error("Não foi possível carregar a peça 3D:", error);
+    status.textContent = "Não foi possível carregar o modelo 3D.";
     stage.classList.add("is-error");
   }
 }
+let printStartedAt = 0;
 loadOriginalModel();
+
+// Ciclo: imprime (9 s) -> peça pronta girando (6 s) -> "desfaz" rápido (1,2 s) -> recomeça.
+const PRINT_SECONDS = 9, HOLD_SECONDS = 6, UNPRINT_SECONDS = 1.2;
+function updatePrint() {
+  if (!printState.total || reducedMotion) return;
+  const cycle = PRINT_SECONDS + HOLD_SECONDS + UNPRINT_SECONDS;
+  const t = (animationClock.elapsedTime - printStartedAt) % cycle;
+  const span = printState.maxY - printState.minY;
+  const ease = (x) => x * x * (3 - 2 * x);
+  let progress;
+  if (t < PRINT_SECONDS) progress = ease(t / PRINT_SECONDS);
+  else if (t < PRINT_SECONDS + HOLD_SECONDS) progress = 1;
+  else progress = 1 - ease((t - PRINT_SECONDS - HOLD_SECONDS) / UNPRINT_SECONDS);
+  layerUniforms.uCut.value = progress >= 1 ? printState.maxY + 1 : printState.minY + span * progress;
+  if (layerCounter) {
+    const layers = Math.round(progress * printState.total);
+    layerCounter.textContent = progress >= 1 ? `PEÇA COMPLETA · ${printState.total} CAMADAS` : `CAMADA ${String(layers).padStart(3, "0")} / ${printState.total}`;
+  }
+}
 
 function resize() {
   const width = Math.max(1, stage.clientWidth);
@@ -182,6 +235,7 @@ function animate() {
     camera.lookAt(controls.target);
   }
 
+  updatePrint();
   controls.update();
   renderer.render(scene, camera);
 }
