@@ -1,0 +1,51 @@
+/* Acabamento visual: detalhes sutis, sem mudar a estrutura do site */
+::selection{background:#3b82f655;color:#fff}
+html{scrollbar-color:#2a3442 #0b0f14;scrollbar-width:thin}
+::-webkit-scrollbar{width:11px}::-webkit-scrollbar-track{background:#0b0f14}
+::-webkit-scrollbar-thumb{background:#242d3a;border-radius:8px;border:2px solid #0b0f14}::-webkit-scrollbar-thumb:hover{background:#34425a}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+
+/* cabeçalho: linha de luz e sombra ao rolar */
+.site-header{transition:box-shadow .3s,background .3s,border-color .3s}
+.site-header.is-scrolled{box-shadow:0 10px 30px #0006;border-bottom-color:#3b82f61f}
+.site-header::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,#3b82f64d 50%,transparent);opacity:0;transition:opacity .3s;pointer-events:none}
+.site-header.is-scrolled::after{opacity:1}
+.nav-link{transition:color .2s}
+.nav-link:not([aria-current])::after{content:'';position:absolute;left:0;bottom:4px;width:0;height:2px;background:var(--accent);transition:width .25s}
+.nav-link{position:relative}
+.nav-link:not([aria-current]):hover::after{width:14px}
+
+/* botões */
+.button{transition:background .2s,border-color .2s,transform .2s,box-shadow .25s}
+.button-primary:hover{box-shadow:0 10px 28px #2563eb55}
+.button-purple:hover{box-shadow:0 10px 28px #7255e955}
+.button-outline:hover,.button-quiet:hover{box-shadow:0 8px 22px #0005}
+.button:active{transform:translateY(0) scale(.99)}
+
+/* cartões de produto */
+.product-card{transition:transform .25s,border-color .25s,box-shadow .25s}
+.product-card:hover{box-shadow:0 18px 44px #0007,0 0 0 1px #3b82f622}
+.product-card .product-category{transition:color .2s}
+.product-card:hover .product-category{color:#9cc4ff}
+.detail-button{transition:color .2s}
+.detail-button::after{transition:transform .25s,color .2s}
+.product-card:hover .detail-button::after{transform:translate(3px,-3px);color:#8fbdff}
+
+/* filtros e busca */
+.filter-button,.search-box input{transition:border-color .2s,background .2s,color .2s,box-shadow .2s}
+.search-box input:focus{box-shadow:0 0 0 3px #3b82f622;outline:none}
+
+/* rodapé */
+.site-footer a{transition:color .2s}
+.site-footer nav a:hover,.footer-bottom a:hover{color:#fff}
+
+/* hero 3D: textos de apoio sem sobreposição */
+.viewer-credit{left:5%;bottom:3.2%;max-width:34%;line-height:1.5}
+.viewer-hint{left:auto;right:5%;bottom:3.2%;max-width:56%;text-align:right;line-height:1.7}
+@media(max-width:1250px){.viewer-hint{display:none}}
+
+/* entrada suave das seções ao rolar */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.is-visible{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
