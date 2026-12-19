@@ -105,7 +105,7 @@
   const cv = document.querySelector(".labs-net");
   if (cv && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const ctx = cv.getContext("2d"); let W = 0, H = 0;
-    const N = Array.from({ length: 46 }, () => ({ x: Math.random(), y: Math.random(), vx: (Math.random() - .5) * .00006, vy: (Math.random() - .5) * .00006 }));
+    const N = Array.from({ length: 64 }, () => ({ x: Math.random(), y: Math.random(), vx: (Math.random() - .5) * .00006, vy: (Math.random() - .5) * .00006 }));
     const size = () => { const d = Math.min(devicePixelRatio || 1, 1.5); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
     size(); addEventListener("resize", size);
     let last = performance.now();
@@ -115,9 +115,15 @@
       const md = Math.max(120, W * .1);
       for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) {
         const d = Math.hypot(P[i][0] - P[j][0], P[i][1] - P[j][1]);
-        if (d < md) { ctx.strokeStyle = `rgba(70,170,255,${(1 - d / md) * .16})`; ctx.beginPath(); ctx.moveTo(...P[i]); ctx.lineTo(...P[j]); ctx.stroke(); }
+        if (d < md) { ctx.strokeStyle = `rgba(70,170,255,${(1 - d / md) * .38})`; ctx.beginPath(); ctx.moveTo(...P[i]); ctx.lineTo(...P[j]); ctx.stroke(); }
       }
-      ctx.fillStyle = "rgba(120,205,255,.4)"; P.forEach(([x, y]) => { ctx.beginPath(); ctx.arc(x, y, 1.5, 0, 6.283); ctx.fill(); });
+      P.forEach(([x, y], i) => {
+        const pulse = .55 + .45 * Math.sin(t / 900 + i);
+        const g = ctx.createRadialGradient(x, y, 0, x, y, 9);
+        g.addColorStop(0, `rgba(150,220,255,${.5 * pulse})`); g.addColorStop(1, "rgba(60,160,255,0)");
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 9, 0, 6.283); ctx.fill();
+        ctx.fillStyle = `rgba(170,230,255,${.55 + .4 * pulse})`; ctx.beginPath(); ctx.arc(x, y, 1.9, 0, 6.283); ctx.fill();
+      });
       requestAnimationFrame(tick);
     })(last);
   }
