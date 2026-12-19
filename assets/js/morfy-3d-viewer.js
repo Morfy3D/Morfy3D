@@ -296,6 +296,17 @@ function resize() {
   camera.updateProjectionMatrix();
   refit();
 }
+// O zoom pela roda do mouse só vale quando o ponteiro está em cima do gatinho.
+// Fora dele a roda rola a página normalmente.
+const zoomRay = new THREE.Raycaster();
+const zoomPointer = new THREE.Vector2();
+stage.addEventListener("wheel", (event) => {
+  const rect = canvas.getBoundingClientRect();
+  zoomPointer.set(((event.clientX - rect.left) / rect.width) * 2 - 1, -((event.clientY - rect.top) / rect.height) * 2 + 1);
+  zoomRay.setFromCamera(zoomPointer, camera);
+  controls.enableZoom = modelRoot.children.length > 0 && zoomRay.intersectObject(modelRoot, true).length > 0;
+}, { capture: true, passive: true });
+
 const resizeObserver = new ResizeObserver(resize);
 resizeObserver.observe(stage);
 resize();
