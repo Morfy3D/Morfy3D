@@ -299,3 +299,7 @@ p{text-wrap:pretty}
 
 /* Botão "Explorar produtos" sem pulsar: sombra fixa */
 .hero-actions .button-primary{animation:none!important}
+
+/* Cartão do Windows: o brilho do mouse cobre o cartão inteiro e a sombra fica contida */
+.deckra-page .deckra-os-windows::after{inset:0!important;right:0!important;top:0!important;left:0!important;bottom:0!important;width:auto!important;height:auto!important;border-radius:inherit!important;font-size:0!important;background:radial-gradient(320px circle at var(--mx) var(--my),#b3a5ff26,transparent 60%)!important}
+.deckra-page .deckra-os-windows:hover{box-shadow:0 12px 28px #5b3fd433!important}
