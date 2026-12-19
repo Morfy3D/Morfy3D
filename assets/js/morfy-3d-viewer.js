@@ -55,6 +55,24 @@ status.setAttribute("role", "status");
 status.style.cssText = "position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);max-width:min(82%,420px);padding:12px 16px;border:1px solid rgba(91,190,255,.35);border-radius:12px;background:rgba(3,12,29,.82);color:#c9eaff;font:500 13px/1.5 system-ui,sans-serif;text-align:center;pointer-events:none";
 stage.append(status);
 
+// Enquadramento responsivo: a distância da câmera é calculada pelo tamanho real do palco,
+// então o gatinho fica sempre no centro e inteiro, em qualquer resolução.
+const fitState = { on: false, distance: 0 };
+function fitDistance() {
+  const t = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
+  const aspect = Math.max(0.3, stage.clientWidth / Math.max(1, stage.clientHeight));
+  const byHeight = (1.075 * 1.32) / t;
+  const byWidth = (0.66 * 2.0) / (t * aspect);
+  return Math.max(byHeight, byWidth);
+}
+function refit() {
+  if (!fitState.on) return;
+  const next = fitDistance();
+  if (fitState.distance) camera.position.sub(controls.target).multiplyScalar(next / fitState.distance).add(controls.target);
+  fitState.distance = next;
+  controls.update();
+}
+
 function frameModel(object) {
   object.updateWorldMatrix(true, true);
   const bounds = new THREE.Box3().setFromObject(object);
@@ -65,7 +83,8 @@ function frameModel(object) {
   object.updateWorldMatrix(true, true);
   const maxDimension = Math.max(size.x, size.y, size.z) || 1;
   object.scale.setScalar(2.15 / maxDimension);
-  const distance = 2.15 * 2.45;
+  fitState.on = true;
+  const distance = fitDistance();
   // Posição inicial frontal, alinhada à referência enviada pelo usuário.
   // Pose inicial fixa: Y centralizado, levemente visto de cima, como na referência enviada.
   camera.position.set(0, distance * 0.18, distance);
@@ -73,6 +92,7 @@ function frameModel(object) {
   camera.far = 100;
   camera.updateProjectionMatrix();
   controls.target.set(0, 0, 0);
+  fitState.distance = distance;
   controls.minDistance = 1.1;
   controls.maxDistance = 8;
   controls.update();
@@ -274,6 +294,7 @@ function resize() {
   renderer.setSize(width, height, false);
   camera.aspect = width / height;
   camera.updateProjectionMatrix();
+  refit();
 }
 const resizeObserver = new ResizeObserver(resize);
 resizeObserver.observe(stage);
