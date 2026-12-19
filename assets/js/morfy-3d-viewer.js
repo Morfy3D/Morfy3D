@@ -24,12 +24,6 @@ controls.enablePan = false;
 controls.minDistance = 1.1;
 controls.maxDistance = 8;
 controls.autoRotate = false;
-// No celular a peça só se anima: o toque rola a página em vez de girar o objeto.
-if (window.matchMedia("(max-width: 560px)").matches) {
-  controls.enableRotate = false;
-  controls.enableZoom = false;
-  canvas.style.touchAction = "pan-y";
-}
 let autoSweepEnabled = !reducedMotion;
 let sweepDirection = -1;
 let isInteracting = false;
