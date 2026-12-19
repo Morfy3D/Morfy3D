@@ -49,3 +49,54 @@ p{text-wrap:pretty}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
 .reveal.is-visible{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+/* ===== Rodada 2: mudanças mais visíveis ===== */
+.catalog-meta{display:flex;justify-content:space-between}
+.catalog-more{display:flex;justify-content:center;margin-top:34px}
+.catalog-more .catalog-expand-button{min-height:52px;padding:14px 38px;font-size:11px;border-radius:8px;border-color:#3b82f6;background:linear-gradient(135deg,#1a3a66,#13284a);color:#e6f1ff;box-shadow:0 10px 30px #1d4ed833}
+.catalog-more .catalog-expand-button:hover{background:linear-gradient(135deg,#2563eb,#1d4ed8);box-shadow:0 14px 36px #2563eb66;transform:translateY(-2px)}
+.catalog-more .catalog-expand-button::after{content:' ↓';font-size:13px}
+.catalog-more .catalog-expand-button[aria-expanded=true]::after{content:' ↑'}
+@media(max-width:560px){.catalog-more .catalog-expand-button{width:min(300px,100%)}}
+
+/* títulos de seção maiores, com linha de destaque */
+.section-heading h2,.about-copy h2,.deckra-banner-copy h2{font-size:clamp(34px,3.8vw,54px);letter-spacing:-.05em}
+.section-heading .eyebrow,.about-copy .eyebrow{color:#7fb0ff}
+.section-heading .eyebrow::before{content:'';width:26px;height:2px;background:var(--accent)}
+
+/* seções com atmosfera */
+.catalog-section{position:relative;isolation:isolate}
+.catalog-section::before{content:'';position:absolute;left:50%;top:-40px;width:1200px;max-width:100vw;height:520px;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 0,#17407a40,transparent 68%);z-index:-1;pointer-events:none}
+
+/* cartões de produto: maiores, com borda em degradê no hover */
+.product-grid{gap:30px}
+.product-card{border-radius:16px;border-color:#232c39;background:linear-gradient(180deg,#141a23,#0f141b)}
+.product-card::before{content:'';position:absolute;inset:0;border-radius:16px;padding:1px;background:linear-gradient(140deg,#3b82f6,transparent 45%,#8c78ff);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s;pointer-events:none;z-index:2}
+.product-card{position:relative}
+.product-card:hover::before{opacity:1}
+.product-card:hover{transform:translateY(-8px);border-color:transparent}
+.product-visual::after{content:'';position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(180deg,transparent,#0f141bcc);pointer-events:none}
+.product-tag{backdrop-filter:blur(6px);border-radius:20px;padding:4px 11px}
+.product-body{padding:24px 26px 20px}
+.product-body h3{font-size:21px}
+.detail-button{color:#c9d8ee}
+.product-card:hover .detail-button{color:#fff}
+
+/* "forma." com brilho em movimento */
+.hero h1 .text-accent{background:linear-gradient(100deg,#3b82f6 20%,#7dd3fc 45%,#8c78ff 60%,#3b82f6 80%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:forma-shine 6s linear infinite}
+@keyframes forma-shine{to{background-position:-220% 0}}
+@media(prefers-reduced-motion:reduce){.hero h1 .text-accent{animation:none}}
+
+/* banner do DECKRA: moldura e brilho */
+.deckra-banner{position:relative;border-radius:20px;overflow:hidden;border:1px solid #3a3153;background:linear-gradient(120deg,#171226,#100e19 60%,#14102000);box-shadow:0 30px 80px #2a1a5a33}
+.deckra-banner::before{content:'';position:absolute;right:-8%;top:-30%;width:55%;height:160%;background:radial-gradient(ellipse,#8c78ff2e,transparent 65%);pointer-events:none}
+
+/* essência: logo flutuando */
+.about-section img,.about-visual,.about-logo{animation:morfy-float 7s ease-in-out infinite}
+@keyframes morfy-float{50%{transform:translateY(-12px)}}
+@media(prefers-reduced-motion:reduce){.about-section img,.about-visual,.about-logo{animation:none}}
+
+/* rodapé com linha em degradê */
+.site-footer{position:relative;background:linear-gradient(180deg,#0b0f14,#080b10)}
+.site-footer::before{content:'';position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,#3b82f6 30%,#8c78ff 70%,transparent);opacity:.5}
+.footer-top p{color:#c5d2e6}

@@ -14,7 +14,7 @@
   <script src="./assets/js/prevent-image-drag.js?v=contextmenu-1" defer></script>
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
   <script type="module">if (!window.matchMedia("(max-width: 560px)").matches) import("./assets/js/morfy-3d-viewer.js?v=20261219-peca-camadas-5");</script>
-  <link rel="stylesheet" href="./assets/css/polish.css?v=1">
+  <link rel="stylesheet" href="./assets/css/polish.css?v=2">
   <script src="./assets/js/polish.js?v=1" defer></script>
 </head>
 <body>
@@ -81,9 +81,10 @@
         <div><p class="eyebrow">EXPLORE A MORFY</p><h2 id="catalog-title">Uma forma para cada ideia<span class="text-accent">.</span></h2></div>
         <p class="section-description">Do útil ao inesperado.<br>Encontre algo que combina com você.</p>
       </div>
-      <div class="catalog-meta"><span id="product-count" aria-live="polite">4 produtos</span><button id="catalog-expand" class="catalog-expand-button" type="button" aria-controls="product-grid" aria-expanded="false" hidden>VER TUDO</button><span class="demo-label"><span class="status-dot"></span> Coleção MORFY</span></div>
+      <div class="catalog-meta"><span id="product-count" aria-live="polite">4 produtos</span><span class="demo-label"><span class="status-dot"></span> Coleção MORFY</span></div>
       <div id="product-grid" class="product-grid"></div>
       <nav id="product-pagination" class="product-pagination" aria-label="Páginas de produtos" hidden></nav>
+      <div class="catalog-more"><button id="catalog-expand" class="catalog-expand-button" type="button" aria-controls="product-grid" aria-expanded="false" hidden>VER TUDO</button></div>
       <div id="empty-state" class="empty-state" hidden><span class="empty-symbol" aria-hidden="true">⌕</span><h3>Nenhuma ideia por aqui ainda.</h3><p>Tente outra busca ou explore todas as categorias.</p><button id="reset-filters" type="button" class="button button-outline">Ver todos os produtos</button></div>
       <noscript><p class="notice">Ative o JavaScript para explorar o catálogo, os filtros e os detalhes dos produtos.</p></noscript>
       <p class="catalog-footnote">Veja as cores, os ângulos e as medidas na galeria de cada produto.</p>
