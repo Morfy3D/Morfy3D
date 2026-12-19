@@ -3,14 +3,13 @@
   // Informações editoriais de cada projeto. O que vem do GitHub (data, linguagem, descrição)
   // é atualizado ao carregar; se o GitHub estiver fora do ar, estes dados continuam valendo.
   const META = {
-    Sintoniza: { kind: "app", color: "#2fd08a", icon: "radio", desc: "Rádios online do Brasil e do mundo. Última rádio ouvida, favoritas e rádios perto de você, em app Android e no site.", lang: "Kotlin", site: "https://morfylabs.github.io/Sintoniza/" },
-    Deckra: { kind: "app", color: "#8c78ff", icon: "deck", desc: "Aplicativo da linha DECKRA da MORFY.", lang: "Kotlin", site: "./deckra.html" },
-    ScreenFlow: { kind: "tool", color: "#ff9f43", icon: "screen", desc: "Ferramenta para Windows criada pela MORFY Labs.", lang: "C#" },
-    SyntraStudio: { kind: "tool", color: "#ff5d8f", icon: "wave", desc: "Estúdio de criação em Python da MORFY Labs.", lang: "Python" },
-    Morfy3D: { kind: "site", color: "#3b82f6", icon: "cube", desc: "O site da MORFY: vitrine de impressão 3D, design e criatividade.", lang: "CSS", site: "https://morfy3d.com.br" },
-    FinanceFlow: { kind: "site", color: "#22c1d6", icon: "chart", desc: "Fluxo de finanças: controle de entradas e saídas direto no navegador.", lang: "JavaScript", site: "https://morfy3d.github.io/FinanceFlow/" }
+    ScreenFlow: { kind: "tool", color: "#2fd0a8", icon: "screen", img: "screenflow", desc: "Compartilhamento remoto de tela, câmera e áudio, com sala de chat e voz. Para Windows.", lang: "C#" },
+    Deckra: { kind: "app", color: "#8c78ff", icon: "deck", img: "deckra", desc: "Controle de áudio por aplicativo para Windows, com suporte ao DECKRA Mobile no Android.", lang: "Kotlin", site: "./deckra.html" },
+    Sintoniza: { kind: "app", color: "#2fd08a", icon: "radio", img: "sintoniza", desc: "Rádios online do Brasil e do mundo no Android e no site: última rádio ouvida, favoritas e rádios perto de você.", lang: "Kotlin", site: "https://morfylabs.github.io/Sintoniza/" },
+    SyntraStudio: { kind: "tool", color: "#ff5d8f", icon: "wave", img: "syntrastudio", desc: "Controle unificado de RGB, ventoinhas, sensores e periféricos para Windows, em um só aplicativo.", lang: "Python" },
+    FinanceFlow: { kind: "app", color: "#22c1d6", icon: "chart", desc: "Gestão financeira e controle de estoque para pequenos negócios, na web ou no Windows.", lang: "JavaScript", site: "https://morfy3d.github.io/FinanceFlow/" }
   };
-  const KIND = { app: "APP", site: "SITE", tool: "FERRAMENTA" };
+  const KIND = { app: "APP", tool: "FERRAMENTA" };
   const LANG_COLOR = { Kotlin: "#a97bff", "C#": "#3fa34d", Python: "#3572a5", CSS: "#7b4bd6", JavaScript: "#f1e05a", HTML: "#e34c26" };
   const ICONS = {
     radio: '<path d="M4 9h16v10H4z"/><path d="M7 9l10-5"/><circle cx="9" cy="14" r="2.2"/><path d="M14 13h3M14 16h3"/>',
@@ -37,6 +36,7 @@
       kind: m.kind || "tool",
       color: m.color || "#3b82f6",
       icon: m.icon || "code",
+      img: m.img || "",
       desc: m.desc || r.description || "Projeto da MORFY Labs.",
       lang: r.language || m.lang || "",
       url: r.html_url || `https://github.com/${ORG}/${r.name}`,
@@ -48,11 +48,13 @@
   function card(p) {
     const lc = LANG_COLOR[p.lang] || "#8892a0";
     return `<article class="lab-card" data-kind="${p.kind}" style="--c:${p.color};--lang:${lc}">
-      <div class="lab-head"><span class="lab-icon"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[p.icon]}</svg></span><span class="lab-kind">${KIND[p.kind]}</span></div>
-      <h3>${esc(p.name)}</h3>
+      <div class="lab-cover">${p.img ? `<img src="./assets/images/labs/${p.img}.jpg" alt="Prévia do ${esc(p.name)}" width="1400" height="467" loading="lazy">` : `<div class="lab-cover-art"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[p.icon]}</svg><b>${esc(p.name)}</b></div>`}<span class="lab-kind">${KIND[p.kind]}</span></div>
+      <div class="lab-body">
+      <h3><span class="lab-icon"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[p.icon]}</svg></span>${esc(p.name)}</h3>
       <p>${esc(p.desc)}</p>
       <div class="lab-meta">${p.lang ? `<span><i class="lab-dot"></i>${esc(p.lang)}</span>` : ""}${p.pushed ? `<span>Atualizado ${ago(p.pushed)}</span>` : ""}</div>
       <div class="lab-links">${p.site ? `<a class="is-main" href="${esc(p.site)}" ${p.site.startsWith("http") ? 'target="_blank" rel="noopener noreferrer"' : ""}>Abrir <span aria-hidden="true">↗</span></a>` : ""}<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Código <span aria-hidden="true">↗</span></a></div>
+      </div>
     </article>`;
   }
 
@@ -76,7 +78,7 @@
   fetch(`https://api.github.com/orgs/${ORG}/repos?per_page=100&type=public`)
     .then((r) => (r.ok ? r.json() : Promise.reject()))
     .then((data) => {
-      const live = data.filter((r) => !r.fork && !r.archived && r.name !== ".github");
+      const live = data.filter((r) => !r.fork && !r.archived && r.name !== ".github" && r.name !== "Morfy3D");
       if (live.length) {
         repos = live.map(normalize).sort((a, b) => (b.pushed || "").localeCompare(a.pushed || ""));
       }
