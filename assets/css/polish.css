@@ -303,3 +303,13 @@ p{text-wrap:pretty}
 /* Cartão do Windows: o brilho do mouse cobre o cartão inteiro e a sombra fica contida */
 .deckra-page .deckra-os-windows::after{inset:0!important;right:0!important;top:0!important;left:0!important;bottom:0!important;width:auto!important;height:auto!important;border-radius:inherit!important;font-size:0!important;background:radial-gradient(320px circle at var(--mx) var(--my),#b3a5ff26,transparent 60%)!important}
 .deckra-page .deckra-os-windows:hover{box-shadow:0 12px 28px #5b3fd433!important}
+
+/* Padrão dos botões: coloridos mais quadrados, vazados/vidro mais redondos */
+.button-primary,.button-purple{border-radius:9px!important}
+.button-outline,.button-quiet{border-radius:999px!important}
+.button-small.button-primary,.button-small.button-purple{border-radius:8px!important}
+/* hover sempre clareia, nunca escurece */
+.button-outline:hover,.button-outline:focus-visible{background:linear-gradient(135deg,#ffffff22,#ffffff0e)!important;border-color:#ffffff80!important;color:#fff}
+.hero-actions .button-outline.hero-deckra-button:hover,.hero-actions .button-outline.hero-deckra-button:focus-visible{background:linear-gradient(135deg,#8c78ff66,#8c78ff30)!important;border-color:#b3a5ff!important;box-shadow:0 12px 30px #7255e955}
+.button-quiet:hover,.button-quiet:focus-visible{background:linear-gradient(135deg,#2a3546,#1c2432)!important;border-color:#5b6b85!important;color:#fff}
+.deckra-page .button-quiet:hover,.deckra-page .button-quiet:focus-visible{background:linear-gradient(135deg,#3a3050,#272036)!important;border-color:#8c78ff!important}
