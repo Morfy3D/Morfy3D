@@ -313,3 +313,6 @@ p{text-wrap:pretty}
 .hero-actions .button-outline.hero-deckra-button:hover,.hero-actions .button-outline.hero-deckra-button:focus-visible{background:linear-gradient(135deg,#8c78ff66,#8c78ff30)!important;border-color:#b3a5ff!important;box-shadow:0 12px 30px #7255e955}
 .button-quiet:hover,.button-quiet:focus-visible{background:linear-gradient(135deg,#2a3546,#1c2432)!important;border-color:#5b6b85!important;color:#fff}
 .deckra-page .button-quiet:hover,.deckra-page .button-quiet:focus-visible{background:linear-gradient(135deg,#3a3050,#272036)!important;border-color:#8c78ff!important}
+
+/* Os dois botões do topo têm exatamente o mesmo formato */
+.hero-actions .button{border-radius:10px!important}
