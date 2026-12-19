@@ -42,3 +42,8 @@
 .lab-icon svg{width:18px;height:18px}
 .lab-card p{min-height:0}
 @media(max-width:900px){.labs-grid{grid-template-columns:1fr}}
+
+.lab-card{cursor:pointer}
+.lab-open::after{content:'';position:absolute;inset:0;z-index:1}
+.lab-links{position:relative;z-index:2}
+.lab-links a{position:relative}

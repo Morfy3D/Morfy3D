@@ -3,10 +3,10 @@
   // Informações editoriais de cada projeto. O que vem do GitHub (data, linguagem, descrição)
   // é atualizado ao carregar; se o GitHub estiver fora do ar, estes dados continuam valendo.
   const META = {
-    ScreenFlow: { kind: "tool", color: "#2fd0a8", icon: "screen", img: "screenflow", desc: "Compartilhamento remoto de tela, câmera e áudio, com sala de chat e voz. Para Windows.", lang: "C#" },
-    Deckra: { kind: "app", color: "#8c78ff", icon: "deck", img: "deckra", desc: "Controle de áudio por aplicativo para Windows, com suporte ao DECKRA Mobile no Android.", lang: "Kotlin", site: "./deckra.html" },
-    Sintoniza: { kind: "app", color: "#2fd08a", icon: "radio", img: "sintoniza", desc: "Rádios online do Brasil e do mundo no Android e no site: última rádio ouvida, favoritas e rádios perto de você.", lang: "Kotlin", site: "https://morfylabs.github.io/Sintoniza/" },
-    SyntraStudio: { kind: "tool", color: "#ff5d8f", icon: "wave", img: "syntrastudio", desc: "Controle unificado de RGB, ventoinhas, sensores e periféricos para Windows, em um só aplicativo.", lang: "Python" },
+    ScreenFlow: { kind: "tool", color: "#2fd0a8", icon: "screen", img: "screenflow", desc: "Compartilhamento remoto de tela, câmera e áudio, com sala de chat e voz. Para Windows.", lang: "C#", release: true },
+    Deckra: { kind: "app", color: "#8c78ff", icon: "deck", img: "deckra", desc: "Controle de áudio por aplicativo para Windows, com suporte ao DECKRA Mobile no Android.", lang: "Kotlin", site: "./deckra.html", download: "https://github.com/MorfyLabs/Deckra/raw/main/instalador/DECKRA-Setup.exe" },
+    Sintoniza: { kind: "app", color: "#2fd08a", icon: "radio", img: "sintoniza", desc: "Rádios online do Brasil e do mundo no Android e no site: última rádio ouvida, favoritas e rádios perto de você.", lang: "Kotlin", site: "https://morfylabs.github.io/Sintoniza/", release: true },
+    SyntraStudio: { kind: "tool", color: "#ff5d8f", icon: "wave", img: "syntrastudio", desc: "Controle unificado de RGB, ventoinhas, sensores e periféricos para Windows, em um só aplicativo.", lang: "Python", release: true },
     FinanceFlow: { kind: "app", color: "#22c1d6", icon: "chart", desc: "Gestão financeira e controle de estoque para pequenos negócios, na web ou no Windows.", lang: "JavaScript", site: "https://morfy3d.github.io/FinanceFlow/" }
   };
   const KIND = { app: "APP", tool: "FERRAMENTA" };
@@ -41,19 +41,22 @@
       lang: r.language || m.lang || "",
       url: r.html_url || `https://github.com/${ORG}/${r.name}`,
       site: m.site || "",
+      download: m.download || (m.release ? `https://github.com/${ORG}/${r.name}/releases/latest` : ""),
       pushed: r.pushed_at || ""
     };
   }
 
   function card(p) {
     const lc = LANG_COLOR[p.lang] || "#8892a0";
+    const main = p.site || p.url; // o card inteiro abre o site; sem site, abre o repositório
+    const ext = main.startsWith("http");
     return `<article class="lab-card" data-kind="${p.kind}" style="--c:${p.color};--lang:${lc}">
       <div class="lab-cover">${p.img ? `<img src="./assets/images/labs/${p.img}.jpg" alt="Prévia do ${esc(p.name)}" width="1400" height="467" loading="lazy">` : `<div class="lab-cover-art"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[p.icon]}</svg><b>${esc(p.name)}</b></div>`}<span class="lab-kind">${KIND[p.kind]}</span></div>
       <div class="lab-body">
-      <h3><span class="lab-icon"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[p.icon]}</svg></span>${esc(p.name)}</h3>
-      <p>${esc(p.desc)}</p>
-      <div class="lab-meta">${p.lang ? `<span><i class="lab-dot"></i>${esc(p.lang)}</span>` : ""}${p.pushed ? `<span>Atualizado ${ago(p.pushed)}</span>` : ""}</div>
-      <div class="lab-links">${p.site ? `<a class="is-main" href="${esc(p.site)}" ${p.site.startsWith("http") ? 'target="_blank" rel="noopener noreferrer"' : ""}>Abrir <span aria-hidden="true">↗</span></a>` : ""}<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Código <span aria-hidden="true">↗</span></a></div>
+        <h3><span class="lab-icon"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[p.icon]}</svg></span><a class="lab-open" href="${esc(main)}" ${ext ? 'target="_blank" rel="noopener noreferrer"' : ""} aria-label="${p.site ? "Abrir" : "Ver repositório de"} ${esc(p.name)}">${esc(p.name)}</a></h3>
+        <p>${esc(p.desc)}</p>
+        <div class="lab-meta">${p.lang ? `<span><i class="lab-dot"></i>${esc(p.lang)}</span>` : ""}${p.pushed ? `<span>Atualizado ${ago(p.pushed)}</span>` : ""}</div>
+        <div class="lab-links">${p.download ? `<a class="is-main" href="${esc(p.download)}" target="_blank" rel="noopener noreferrer">Download <span aria-hidden="true">↓</span></a>` : ""}<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Repositório <span aria-hidden="true">↗</span></a></div>
       </div>
     </article>`;
   }
