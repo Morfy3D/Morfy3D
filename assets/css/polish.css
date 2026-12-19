@@ -123,3 +123,168 @@ p{text-wrap:pretty}
 .lab-links a.is-main:hover{background:color-mix(in srgb,var(--c) 45%,#0f141b);transform:translateY(-2px)}
 .lab-links a{transition:background .2s,border-color .2s,transform .2s}
 .labs-hero h1 .text-accent{background:linear-gradient(100deg,#3b82f6 20%,#7dd3fc 45%,#8c78ff 60%,#3b82f6 80%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:forma-shine 6s linear infinite}
+
+/* ===== Rodada 3: botões e plataformas ===== */
+/* botões: preenchimento em degradê, cantos mais redondos e seta em círculo */
+.button{min-height:54px;padding:15px 26px;border-radius:12px;font-size:12px;letter-spacing:.02em;gap:16px}
+.button span[aria-hidden]{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#ffffff1f;font-size:14px;line-height:1;transition:transform .25s,background .25s}
+.button:hover span[aria-hidden]{transform:translateX(3px);background:#ffffff33}
+.button-primary{background:linear-gradient(135deg,#3b82f6,#2150d8);border-color:#6ea2ff55;box-shadow:inset 0 1px 0 #ffffff33,0 8px 22px #2563eb40}
+.button-primary:hover{background:linear-gradient(135deg,#5b9bff,#2a5cf0);box-shadow:inset 0 1px 0 #ffffff44,0 14px 34px #2563eb66}
+.button-purple{background:linear-gradient(135deg,#8c78ff,#5f43e0);border-color:#b3a5ff55;box-shadow:inset 0 1px 0 #ffffff33,0 8px 22px #7255e940}
+.button-purple:hover{background:linear-gradient(135deg,#a190ff,#6c4ff0);box-shadow:inset 0 1px 0 #ffffff44,0 14px 34px #7255e966}
+.button-outline{background:#ffffff08;border-color:#ffffff2e;backdrop-filter:blur(6px)}
+.button-outline:hover{background:#ffffff14;border-color:#ffffff66}
+.button-small{min-height:44px;padding:10px 18px;border-radius:10px}
+.button-small span[aria-hidden]{width:22px;height:22px;font-size:12px}
+.hero-actions .button{min-width:196px}
+.hero-catalog-button::after{content:'↓';display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#ffffff1f;font-size:14px;transition:transform .25s}
+.hero-catalog-button:hover::after{transform:translateY(3px)}
+.hero-deckra-button::after{content:'↗';display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#ffffff14;font-size:14px;transition:transform .25s}
+.hero-deckra-button:hover::after{transform:translate(2px,-2px)}
+
+/* plataformas do software DECKRA */
+.deckra-page .deckra-download-block .deckra-os-card{position:relative;border-radius:16px;border:1px solid #4a3f66;background:linear-gradient(160deg,#1d1829,#14121c);overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
+.deckra-page .deckra-download-block .deckra-os-icon{width:64px;height:64px;padding:15px;border-radius:16px;background:#ffffff0d;border:1px solid #ffffff14;transition:transform .3s,background .3s}
+.deckra-page .deckra-download-block .deckra-os-card{grid-template-columns:64px minmax(0,1fr)}
+.deckra-page .deckra-os-card strong{font-size:14px;letter-spacing:.12em}
+.deckra-page .deckra-os-windows{border-color:#8c78ff88;background:linear-gradient(160deg,#2a2150,#17132b);color:#fff}
+.deckra-page .deckra-os-windows .deckra-os-icon{background:linear-gradient(135deg,#8c78ff,#5b8cff);border-color:#ffffff40;color:#fff;box-shadow:0 8px 24px #7255e955}
+.deckra-page .deckra-os-windows::after{content:'↓ BAIXAR';position:absolute;right:18px;top:16px;font-size:9px;letter-spacing:.16em;font-weight:700;color:#cbbfff}
+.deckra-page .deckra-os-windows:hover{transform:translateY(-5px);border-color:#b3a5ff;box-shadow:0 18px 44px #5b3fd444}
+.deckra-page .deckra-os-windows:hover .deckra-os-icon{transform:scale(1.07) rotate(-3deg)}
+.deckra-page .deckra-os-linux,.deckra-page .deckra-os-macos{opacity:.78;border-style:dashed;color:#c9c4d8}
+.deckra-page .deckra-os-linux .deckra-os-icon,.deckra-page .deckra-os-macos .deckra-os-icon{color:#bdb6d2}
+.deckra-page .deckra-os-linux small,.deckra-page .deckra-os-macos small{color:#a79fbd}
+
+/* ===== Rodada 3: animações ===== */
+.read-progress{position:fixed;left:0;top:0;height:3px;width:100%;z-index:60;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#3b82f6,#7dd3fc,#8c78ff);box-shadow:0 0 12px #3b82f6aa;pointer-events:none}
+
+/* cascata de entrada */
+.pre-in{opacity:0;transform:translateY(34px) scale(.97)}
+.pre-in.is-in{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+
+/* abertura do topo */
+.intro .site-header{transform:translateY(-100%);opacity:0}
+.intro-go .site-header{transform:none;opacity:1;transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .7s}
+.intro :is(.hero-copy,.deckra-hero-copy,.labs-hero)>*{opacity:0;transform:translateY(26px)}
+.intro-go :is(.hero-copy,.deckra-hero-copy,.labs-hero)>*{opacity:1;transform:none;transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.intro-go :is(.hero-copy,.deckra-hero-copy,.labs-hero)>*:nth-child(1){transition-delay:.15s}
+.intro-go :is(.hero-copy,.deckra-hero-copy,.labs-hero)>*:nth-child(2){transition-delay:.28s}
+.intro-go :is(.hero-copy,.deckra-hero-copy,.labs-hero)>*:nth-child(3){transition-delay:.41s}
+.intro-go :is(.hero-copy,.deckra-hero-copy,.labs-hero)>*:nth-child(4){transition-delay:.54s}
+.intro-go :is(.hero-copy,.deckra-hero-copy,.labs-hero)>*:nth-child(5){transition-delay:.67s}
+.intro-go :is(.hero-copy,.deckra-hero-copy,.labs-hero)>*:nth-child(n+6){transition-delay:.8s}
+.intro .hero-3d-stage,.intro .deckra-hero-art{opacity:0;transform:scale(.96)}
+.intro-go .hero-3d-stage,.intro-go .deckra-hero-art{opacity:1;transform:none;transition:opacity 1.1s .3s,transform 1.2s .3s cubic-bezier(.2,.7,.2,1)}
+
+/* luz que segue o mouse */
+.product-card,.lab-card,.deckra-os-card,.concept-grid article,.purchase-panel{--mx:50%;--my:50%}
+.product-card::after,.lab-card::after,.deckra-os-card::after,.purchase-panel::after{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(360px circle at var(--mx) var(--my),#5b9bff22,transparent 55%);opacity:0;transition:opacity .3s;pointer-events:none;z-index:1}
+.deckra-os-windows::after{background:radial-gradient(360px circle at var(--mx) var(--my),#b3a5ff33,transparent 55%)!important;content:'' !important}
+.product-card:hover::after,.lab-card:hover::after,.deckra-os-card:hover::after,.purchase-panel:hover::after{opacity:1}
+.deckra-page .product-card::after,.deckra-page .lab-card::after{background:radial-gradient(360px circle at var(--mx) var(--my),#8c78ff22,transparent 55%)}
+
+/* brilho que passa pelos botões */
+.button{position:relative;overflow:hidden}
+.button::before{content:'';position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,#ffffff30,transparent);transform:skewX(-20deg);transition:left .6s;pointer-events:none}
+.button:hover::before{left:130%}
+
+/* troca de aba do DECKRA com fade */
+.deckra-panel:not([inert]){animation:panel-in .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes panel-in{from{opacity:0;transform:translateY(16px)}}
+
+/* ícone de plataforma flutua */
+.deckra-os-windows .deckra-os-icon{animation:os-float 4s ease-in-out infinite}
+@keyframes os-float{50%{transform:translateY(-4px)}}
+
+@media(prefers-reduced-motion:reduce){.read-progress{display:none}.intro .site-header,.intro *{opacity:1!important;transform:none!important}.deckra-os-windows .deckra-os-icon,.deckra-panel:not([inert]){animation:none}}
+
+/* ===== Ícones sociais do cabeçalho ===== */
+.header-social{gap:12px}
+.header-social-link{position:relative;width:40px;height:40px;border-radius:12px;border:1px solid #ffffff1f;background:linear-gradient(145deg,#1a2330,#0f151d);color:#c4cfdd;overflow:visible;box-shadow:inset 0 1px 0 #ffffff14,0 4px 10px #0004;transition:transform .35s cubic-bezier(.3,1.6,.5,1),background .3s,border-color .3s,box-shadow .3s,color .25s}
+.header-social-link svg{width:20px;height:20px;stroke-width:1.7;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.header-social-link img{width:21px;height:21px;object-fit:contain;filter:grayscale(1) brightness(1.7);transition:filter .3s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.header-social-link::after{content:'';position:absolute;inset:-1px;border-radius:13px;border:2px solid currentColor;opacity:0;transform:scale(1);pointer-events:none}
+.header-social-link:hover,.header-social-link:focus-visible{transform:translateY(-4px) scale(1.08)}
+.header-social-link:hover svg,.header-social-link:hover img{transform:scale(1.12) rotate(-6deg)}
+.header-social-link:hover::after,.header-social-link:focus-visible::after{animation:social-ring .7s ease-out}
+@keyframes social-ring{from{opacity:.7;transform:scale(1)}to{opacity:0;transform:scale(1.55)}}
+.header-social-link.social-whatsapp:hover,.header-social-link.social-whatsapp:focus-visible{color:#fff;border-color:#4ae88a;background:linear-gradient(145deg,#2bd86e,#128c4a);box-shadow:0 10px 24px #25d36655,inset 0 1px 0 #ffffff55}
+.header-social-link.social-instagram:hover,.header-social-link.social-instagram:focus-visible{color:#fff;border-color:#ff7bb0;background:linear-gradient(135deg,#7a3bff 0%,#e1306c 55%,#ffa24a 100%);box-shadow:0 10px 24px #e1306c66,inset 0 1px 0 #ffffff55}
+.header-social-link.social-shopee:hover,.header-social-link.social-shopee:focus-visible{border-color:#ff6a2d;background:linear-gradient(145deg,#ff6a3d,#e8401c);box-shadow:0 10px 24px #ee4d2d66,inset 0 1px 0 #ffffff55}
+.header-social-link.social-shopee:hover img{filter:brightness(0) invert(1)}
+/* entrada em sequência na abertura da página */
+.intro .header-social-link{opacity:0;transform:translateY(-12px) scale(.8)}
+.intro-go .header-social-link{opacity:1;transform:none;transition:opacity .5s,transform .6s cubic-bezier(.3,1.6,.5,1),background .3s,border-color .3s,box-shadow .3s}
+.intro-go .header-social-link:nth-child(1){transition-delay:.35s,.35s,0s,0s,0s}
+.intro-go .header-social-link:nth-child(2){transition-delay:.45s,.45s,0s,0s,0s}
+.intro-go .header-social-link:nth-child(3){transition-delay:.55s,.55s,0s,0s,0s}
+.intro-go .header-social-link:hover{transform:translateY(-4px) scale(1.08);transition-delay:0s}
+@media(prefers-reduced-motion:reduce){.header-social-link:hover::after{animation:none}}
+
+/* ===== Botões das lojas (janela do produto e DECKRA) ===== */
+.marketplace-buttons{gap:12px}
+.marketplace-button,.deckra-page .marketplace-button{position:relative;min-height:64px;padding:12px 16px;border-radius:14px;gap:14px;border:1px solid #ffffff1c;background:linear-gradient(145deg,#1a2230,#121820);overflow:hidden;font-size:13px;font-weight:600;color:#e9eef7;transition:transform .35s cubic-bezier(.3,1.5,.5,1),border-color .3s,background .3s,box-shadow .3s}
+.marketplace-button .marketplace-logo,.marketplace-button>svg{flex:none;width:40px;height:40px;padding:9px;border-radius:11px;background:#ffffff0f;border:1px solid #ffffff14;object-fit:contain;transition:transform .35s cubic-bezier(.3,1.6,.5,1),background .3s}
+.marketplace-button>svg{color:#aebbd1;stroke-width:1.6}
+.marketplace-status{border-radius:20px;padding:5px 12px;font-size:9px;letter-spacing:.06em;font-weight:600;border:1px solid #ffffff22;background:#ffffff0a;color:#b9c4d6;transition:background .3s,color .3s,border-color .3s}
+
+/* disponível: cor da loja e destaque */
+.marketplace-button.is-available{cursor:pointer;border-color:#ee4d2d77;background:linear-gradient(145deg,#2c1a17,#1d1513 55%,#2b1714)}
+.marketplace-button.is-available .marketplace-logo{background:linear-gradient(145deg,#ff6a3d,#e8401c);border-color:#ff6a2d66;box-shadow:0 6px 16px #ee4d2d55;filter:none}
+.marketplace-button.is-available .marketplace-status{background:linear-gradient(135deg,#ff6a3d,#e8401c);border-color:#ff6a2d;color:#fff}
+.marketplace-button.is-available::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#ffffff22,transparent);transform:skewX(-20deg);transition:left .7s;pointer-events:none}
+.marketplace-button.is-available:hover{transform:translateY(-3px);border-color:#ff6a2d;box-shadow:0 14px 32px #ee4d2d44}
+.marketplace-button.is-available:hover::after{left:130%}
+.marketplace-button.is-available:hover .marketplace-logo{transform:scale(1.1) rotate(-6deg)}
+.marketplace-button.is-available:active{transform:translateY(0) scale(.99)}
+
+/* indisponível: discreto, sem reagir ao mouse */
+.marketplace-button.is-unavailable{cursor:not-allowed;border-style:dashed;border-color:#ffffff1a;background:#0f151c;color:#8e9bb0}
+.marketplace-button.is-unavailable .marketplace-logo{filter:grayscale(1) brightness(.8);opacity:.65}
+.marketplace-button.is-unavailable:hover{transform:none;box-shadow:none}
+
+/* DECKRA mantém o toque roxo */
+.deckra-page .marketplace-button{background:linear-gradient(145deg,#241d33,#171421);border-color:#4c3e6366}
+.deckra-page .marketplace-button:hover{border-color:#aa8fec;box-shadow:0 14px 32px #5b3fd444}
+
+/* Shopee: só laranja (#ee4d2d), sem degradê */
+.marketplace-button .marketplace-logo{width:40px!important;height:40px!important}
+.marketplace-button.is-available .marketplace-logo{background:#ee4d2d;border-color:#ff6a2d;filter:brightness(0) invert(1);box-shadow:0 6px 16px #ee4d2d55}
+.marketplace-button.is-available .marketplace-status{background:#ee4d2d;border-color:#ee4d2d;color:#fff}
+.marketplace-button.is-available{background:linear-gradient(145deg,#241a17,#18130f 60%,#211611);border-color:#ee4d2d77}
+.header-social-link.social-shopee:hover,.header-social-link.social-shopee:focus-visible{background:#ee4d2d;border-color:#ff6a2d;box-shadow:0 10px 24px #ee4d2d66,inset 0 1px 0 #ffffff44}
+
+/* Logos das lojas: tile de 40px e hover em laranja sólido (sobrepõe as regras antigas de filtro rosado) */
+#product-dialog #modal-marketplaces .marketplace-button,.deckra-page .purchase-panel .marketplace-button{height:auto!important;min-height:64px!important;padding:12px 16px!important;gap:14px!important}
+#product-dialog #modal-marketplaces .marketplace-button img.marketplace-logo,.deckra-page .purchase-panel .marketplace-button img.marketplace-logo{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;max-width:40px!important;max-height:40px!important;flex:0 0 40px!important;padding:9px!important;border-radius:11px!important;background:#ffffff0f;border:1px solid #ffffff14;object-fit:contain!important;filter:none;transition:transform .35s cubic-bezier(.3,1.6,.5,1),background .3s}
+#product-dialog #modal-marketplaces .marketplace-button.is-available img.marketplace-logo,#product-dialog #modal-marketplaces .marketplace-button[data-marketplace="shopee"]:is(:hover,:focus-visible) img.marketplace-logo,.deckra-page .purchase-panel .marketplace-button[data-marketplace="shopee"] img.marketplace-logo,.deckra-page .purchase-panel .marketplace-button[data-marketplace="shopee"]:is(:hover,:focus-visible) img.marketplace-logo{background:#ee4d2d!important;border-color:#ff6a2d!important;filter:brightness(0) invert(1)!important;box-shadow:0 6px 16px #ee4d2d55}
+#product-dialog #modal-marketplaces .marketplace-button[data-marketplace="shopee"]:is(:hover,:focus-visible) img.marketplace-logo{transform:scale(1.1) rotate(-6deg)}
+#product-dialog #modal-marketplaces .marketplace-button.is-unavailable img.marketplace-logo,#product-dialog #modal-marketplaces .marketplace-button.is-unavailable:is(:hover,:focus-visible) img.marketplace-logo{filter:grayscale(1) brightness(.8)!important;opacity:.65;transform:none;background:#ffffff0f!important;border-color:#ffffff14!important;box-shadow:none}
+.deckra-page .purchase-panel .marketplace-button[data-marketplace="shopee"]:is(:hover,:focus-visible) svg{filter:none}
+/* logo da Shopee já é laranja com a sacola branca: usa a imagem como está */
+#product-dialog #modal-marketplaces .marketplace-button.is-available img.marketplace-logo,#product-dialog #modal-marketplaces .marketplace-button[data-marketplace="shopee"]:is(:hover,:focus-visible) img.marketplace-logo,.deckra-page .purchase-panel .marketplace-button[data-marketplace="shopee"] img.marketplace-logo,.deckra-page .purchase-panel .marketplace-button[data-marketplace="shopee"]:is(:hover,:focus-visible) img.marketplace-logo{filter:none!important;padding:9px!important;background:#ee4d2d!important;border-color:#ff6a2d!important}
+.header-social-link.social-shopee img{filter:grayscale(1) brightness(1.7)}
+
+/* botões do topo: chamam atenção sem pesar */
+.hero-actions{gap:14px}
+.hero-actions .button{min-width:0;min-height:56px;padding:15px 22px 15px 26px;font-size:13px}
+.hero-actions .button-primary{animation:cta-glow 3.2s ease-in-out infinite}
+@keyframes cta-glow{50%{box-shadow:inset 0 1px 0 #ffffff33,0 10px 34px #2563eb77}}
+.hero-actions .button-outline{border-color:#ffffff38;background:linear-gradient(135deg,#ffffff0f,#ffffff05)}
+.hero-actions .button-outline.hero-deckra-button:hover{border-color:#8c78ff;background:linear-gradient(135deg,#8c78ff30,#8c78ff10);box-shadow:0 12px 30px #7255e944}
+@media(prefers-reduced-motion:reduce){.hero-actions .button-primary{animation:none}}
+
+/* Shopee no cabeçalho: sacola branca fixa e laranja sólido no hover (sem passar por rosa) */
+.header-social-link.social-shopee img{filter:brightness(0) invert(1);opacity:.72;transition:opacity .3s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.header-social-link.social-shopee:hover img,.header-social-link.social-shopee:focus-visible img{filter:brightness(0) invert(1);opacity:1}
+.header-social-link.social-shopee:hover,.header-social-link.social-shopee:focus-visible{color:#ee4d2d;background:#ee4d2d;border-color:#ff6a2d;box-shadow:0 10px 24px #ee4d2d66,0 0 18px #ee4d2d55,inset 0 1px 0 #ffffff44}
+
+/* Os três ícones do cabeçalho com o mesmo comportamento (sobrepõe regras antigas) */
+.header-social-link.social-shopee img{filter:brightness(0) invert(1)!important;opacity:.75!important}
+.header-social-link.social-shopee:is(:hover,:focus-visible){color:#ee4d2d!important;border-color:#ff6a2d!important;background:#ee4d2d!important;box-shadow:0 10px 24px #ee4d2d66,0 0 18px #ee4d2d55,inset 0 1px 0 #ffffff44!important}
+.header-social-link.social-shopee:is(:hover,:focus-visible) img{filter:brightness(0) invert(1)!important;opacity:1!important;transform:scale(1.12) rotate(-6deg)!important}
+.header-social-link.social-instagram:is(:hover,:focus-visible) svg{filter:none!important}
+.header-social-link.social-whatsapp:is(:hover,:focus-visible){box-shadow:0 10px 24px #25d36666,0 0 18px #25d36655,inset 0 1px 0 #ffffff55!important}
+.header-social-link.social-instagram:is(:hover,:focus-visible){box-shadow:0 10px 24px #e1306c66,0 0 18px #e1306c55,inset 0 1px 0 #ffffff55!important}
