@@ -4,7 +4,7 @@
   // é atualizado ao carregar; se o GitHub estiver fora do ar, estes dados continuam valendo.
   const META = {
     ScreenFlow: { kind: "tool", color: "#2fd0a8", icon: "screen", img: "screenflow", desc: "Compartilhamento remoto de tela, câmera e áudio, com sala de chat e voz. Para Windows.", lang: "C#", release: true },
-    Deckra: { kind: "app", color: "#8c78ff", icon: "deck", img: "deckra", desc: "Controle de áudio por aplicativo para Windows, com suporte ao DECKRA Mobile no Android.", lang: "Kotlin", site: "./deckra.html", download: "https://github.com/MorfyLabs/Deckra/raw/main/instalador/DECKRA-Setup.exe" },
+    Deckra: { kind: "app", color: "#8c78ff", icon: "deck", img: "deckra", desc: "Software da linha de controladores DECKRA One, Plus e Pro. Controla volume por aplicativo, microfone, reprodução e equalização no Windows, com o DECKRA Mobile no Android.", lang: "Kotlin", site: "./deckra.html", download: "https://github.com/MorfyLabs/Deckra/raw/main/instalador/DECKRA-Setup.exe" },
     Sintoniza: { kind: "app", color: "#2fd08a", icon: "radio", img: "sintoniza", desc: "Rádios online do Brasil e do mundo no Android e no site: última rádio ouvida, favoritas e rádios perto de você.", lang: "Kotlin", site: "https://morfylabs.github.io/Sintoniza/", release: true },
     SyntraStudio: { kind: "tool", color: "#ff5d8f", icon: "wave", img: "syntrastudio", desc: "Controle unificado de RGB, ventoinhas, sensores e periféricos para Windows, em um só aplicativo.", lang: "Python", release: true },
     FinanceFlow: { kind: "app", color: "#22c1d6", icon: "chart", desc: "Gestão financeira e controle de estoque para pequenos negócios, na web ou no Windows.", lang: "JavaScript", site: "https://morfy3d.github.io/FinanceFlow/" }
