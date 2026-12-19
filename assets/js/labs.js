@@ -71,8 +71,14 @@
     if (last) set("updated", ago(last));
   }
 
+  // Ordem fixa de exibição; projetos novos entram no fim, do mais recente para o mais antigo.
+  const ORDER = ["Deckra", "ScreenFlow", "SyntraStudio", "FinanceFlow", "Sintoniza"];
+  const rank = (n) => { const i = ORDER.indexOf(n); return i < 0 ? ORDER.length : i; };
+  const sortRepos = () => repos.sort((a, b) => rank(a.name) - rank(b.name) || (b.pushed || "").localeCompare(a.pushed || ""));
+
   // Estado inicial (sem rede): usa os dados editoriais.
   repos = Object.keys(META).map((name) => normalize({ name }));
+  sortRepos();
   grid.innerHTML = '<div class="lab-skel"></div><div class="lab-skel"></div><div class="lab-skel"></div>';
 
   fetch(`https://api.github.com/orgs/${ORG}/repos?per_page=100&type=public`)
@@ -80,7 +86,8 @@
     .then((data) => {
       const live = data.filter((r) => !r.fork && !r.archived && r.name !== ".github" && r.name !== "Morfy3D");
       if (live.length) {
-        repos = live.map(normalize).sort((a, b) => (b.pushed || "").localeCompare(a.pushed || ""));
+        repos = live.map(normalize);
+        sortRepos();
       }
     })
     .catch(() => {})
