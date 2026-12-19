@@ -288,3 +288,8 @@ p{text-wrap:pretty}
 .header-social-link.social-instagram:is(:hover,:focus-visible) svg{filter:none!important}
 .header-social-link.social-whatsapp:is(:hover,:focus-visible){box-shadow:0 10px 24px #25d36666,0 0 18px #25d36655,inset 0 1px 0 #ffffff55!important}
 .header-social-link.social-instagram:is(:hover,:focus-visible){box-shadow:0 10px 24px #e1306c66,0 0 18px #e1306c55,inset 0 1px 0 #ffffff55!important}
+
+/* Os três ícones do cabeçalho com exatamente o mesmo tamanho */
+.header-social .header-social-link{width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;box-sizing:border-box!important;padding:0!important}
+.header-social .header-social-link svg,.header-social .header-social-link img{width:20px!important;height:20px!important;min-width:20px!important;max-width:20px!important}
+.header-social .header-social-link,.header-social .header-social-link::after{border-radius:11px!important}
